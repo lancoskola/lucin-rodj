@@ -1,0 +1,200 @@
+<!DOCTYPE html><html lang="hr">
+<head>
+<meta charset="UTF-8">
+<title>Lusy Cyber Quest</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+<style>
+    body {
+        background: #050505;
+        font-family: 'Orbitron', sans-serif;
+        color: white;
+        text-align: center;
+        margin: 0;
+        padding: 0;
+    }.screen { display: none; padding-top: 60px; }
+
+h1, h2 { text-shadow: 0 0 15px cyan; }
+
+button {
+    background: #0ff;
+    border: none;
+    padding: 15px 35px;
+    font-size: 20px;
+    font-family: 'Orbitron';
+    cursor: pointer;
+    margin-top: 20px;
+    border-radius: 10px;
+    box-shadow: 0 0 15px cyan;
+}
+
+button:hover { box-shadow: 0 0 25px cyan; }
+
+.answer-btn {
+    display: block;
+    width: 60%;
+    margin: 10px auto;
+    padding: 12px;
+    font-size: 18px;
+    border-radius: 12px;
+    background: #111;
+    border: 2px solid cyan;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.answer-btn:hover { background: #033; }
+
+.correct { background:#006600 !important; border-color:#00ff00 !important; }
+.wrong { background:#660000 !important; border-color:#ff0000 !important; }
+
+/* LEVEL 2 */
+.vessel-area { margin-top:40px; display:flex; justify-content:center; gap:70px; }
+.vessel {
+    width:80px; height:80px; background:#111; border:3px solid cyan; border-radius:50%;
+    box-shadow: 0 0 15px cyan; cursor:pointer; transition:0.2s;
+}
+.vessel.connected { border-color:#00ff00; box-shadow:0 0 25px #00ff00; }
+
+/* LETTER */
+.letter-container { display:none; flex-direction:column; align-items:center; margin-top:30px; }
+
+.envelope {
+    width:170px; height:120px; background:#004;
+    border:3px solid cyan; border-radius:10px;
+    box-shadow:0 0 20px cyan; cursor:pointer;
+    transform-style:preserve-3d;
+    transition: transform 1s;
+}
+
+.envelope.flip { transform: rotateY(180deg); }
+
+.letter-popup {
+    display:none; background:white; color:black; padding:20px; width:300px;
+    border-radius:10px; margin-top:20px; box-shadow:0 0 25px cyan;
+}
+
+</style>
+</head>
+<body><!-- START --><div id="startScreen" class="screen" style="display:block;">
+    <h1>LUSY CYBER QUEST</h1>
+    <button onclick="startGame()">START</button>
+</div><!-- LEVEL 1 --><div id="level1" class="screen">
+    <h2>LEVEL 1 – QUESTIONS</h2>
+    <h3 id="questionText"></h3>
+    <div id="answers"></div>
+</div><!-- LEVEL 2 --><div id="level2" class="screen">
+    <h2>LEVEL 2 – CONNECT THE VEINS</h2>
+    <p>Odaberi dvije ispravne žile!</p>
+    <div class="vessel-area">
+        <div class="vessel" id="v1"></div>
+        <div class="vessel" id="v2"></div>
+        <div class="vessel" id="v3"></div>
+    </div>
+</div><!-- FINAL --><div id="finalScreen" class="screen">
+    <h1>BRAVO LUSY!</h1>
+    <button onclick="showLetter()">Open Letter</button><div class="letter-container" id="letterContainer">
+    <div class="envelope" id="envelope" onclick="flipLetter()"></div>
+    <div class="letter-popup" id="letterPopup">
+        <h3>Draga Lusy,</h3>
+        <p>Danas je tvoj dan bff, i prije nego što ti poželim išta drugo, želim ti zahvaliti. Onako iskreno, iz najdubljeg mjesta u meni. Postoje ljudi koji nam prođu kroz život poput vjetra, i postoje ljudi koji ostanu poput temelja. Ti si taj temelj. Ne samo prijatelj, nego i oslonac, podrška, sigurnost, i svaki put me vrstiš nekako u realnost. Kad se sjetim perioda u kojem sam bila izgubljena, kad sam osjećala kao da stojim nasred nekog ogromnog prostora u kojem je sve preglasno, prebrzo, previše, tu je bila moja bff, osoba koja me je uspjela smiriti. Iako možda nisi znala da to radiš. I baš tad, kad sam mislila da se više ne mogu sastaviti, ti si mi pokazala da mogu, da vrijedim i da nisam sama u tome svemu. I uvijek ću bit zahvalna za moju bff i naravno bff Kati jer te donijela ode. Ponekad se pitam znaš li koliko si zapravo posebna? Znaš li koliki trag ostavljaš svojim riječima? Jer meni si, bez pretjerivanja, pomogla da ponovno pronađem sebe u svijetu koji mi je djelovao prevelik, preglasan i previše za mene. S tobom sam naučila da je sasvim u redu biti ranjiv, izgubljen, zbunjen, ali da je isto tako moguće ponovno se pronaći. Znaš, postoji nešto čarobno u tome kako slušaš. Kako razumiješ. Kako se nasmiješ baš onda kad treba, kako znaš dati savjet koji ne zvuči kao pametovanje. Kako ni ne pokušavaš biti “spasitelj”, a svejedno to budeš. Često se pitam kako je to moguće. Kako netko može biti toliko jak. I zato ti danas želim sve što te iskreno čini sretnom (ne kebab). Želim ti dane u kojima se probudiš i kažeš sama sebi: “Dobro sam, i ponosna sam na to.” Želim ti ljude koji će te držati kao što si ti držala mene, bez uvjeta, samo s ljubavlju. Želim ti trenutke koji će te podsjetiti koliko si vrijedna, pametna, topla, i koliko doprinosiš svijetu samo time što postojiš. I želim ti da nikad, ali nikad, ne zaboraviš da si promijenila nečiji život. Moj si. I to je nešto što ću nositi sa sobom zauvijek. Znam da se ponekad ljudi nađu u našim životima slučajno, ali ti se nisi pojavila slučajno. Ti si kao onaj mali znak koji dođe točno kad treba. Osoba koja ne bježi kad postane teško. Osoba koja ne odustaje od ljudi. 
+I zato bff sretan rođendan, ne mislim samo na još jedan broj, još jedan dan, još jednu svjećicu na torti. Mogu ti poželjeti i zdravlje, sreću, uspjeh, mislim i želim ti sve to, ali najviše ti želim da znaš koliko si važna. Koliko si dobra. Koliko si utjecala na mene. Koliko je lijepo što postojimo u istom momentu. Hvala ti što si me izvukla onda kad nisam ni znala kako da pomognem sama sebi. Hvala ti što si me naučila da je i najmanje svjetlo dovoljno kad dođe od prave osobe. Hvala ti što si moj prijatelj, moj oslonac, moj dokaz da još postoje ljudi s dobrim srcem. I da znaš da ću uvijek biti tu za tebe, apsolutno bilo kad, bilo koje doba, i ne želim da ti ikad bude glupo pitat da saslušam ili nešto slično. Zaslužuješ svijet bff i sve će loše na kraju da se riješi. Jako sam ponosna na tebe i volim te. Sretan ti rođendan, draga moja. Volim te, i bit ću uvijek tu, baš kao što si ti bila za mene. </p>
+    </div>
+</div>
+
+</div><script>
+/* LEVEL 1 QUESTIONS */
+const questions = [
+    { text:"Koji organ pumpa krv?", answers:[{text:"Jetra",correct:false},{text:"Srce",correct:true},{text:"Pluća",correct:false}]},
+    { text:"Što prenosi kisik?", answers:[{text:"Crvena krvna zrnca",correct:true},{text:"Bijela",correct:false},{text:"Trombociti",correct:false}]},
+    { text:"Koja žila vodi krv OD srca?", answers:[{text:"Vene",correct:false},{text:"Kapilare",correct:false},{text:"Arterije",correct:true}]},
+    { text:"Koji mišić radi bez prestanka?", answers:[{text:"Srce",correct:true},{text:"Biceps",correct:false},{text:"Trbuh",correct:false}]},
+    { text:"Koji organ filtrira krv?", answers:[{text:"Bubrezi",correct:true},{text:"Slezena",correct:false},{text:"Žuč",correct:false}]},
+    { text:"Gdje se nalazi najviše kapilara?", answers:[{text:"Koža",correct:true},{text:"Kosti",correct:false},{text:"Uši",correct:false}]} 
+];
+
+let qIndex = 0;
+
+function startGame(){
+    document.getElementById("startScreen").style.display="none";
+    loadQuestion();
+    document.getElementById("level1").style.display="block";
+}
+
+function loadQuestion(){
+    let q = questions[qIndex];
+    document.getElementById("questionText").innerText = q.text;
+    let answersDiv = document.getElementById("answers");
+    answersDiv.innerHTML = "";
+
+    q.answers.forEach(ans=>{
+        let btn=document.createElement("button");
+        btn.className="answer-btn";
+        btn.innerText=ans.text;
+
+        btn.onclick = ()=>{
+            if(ans.correct){
+                btn.classList.add("correct");
+                setTimeout(()=>{
+                    qIndex++;
+                    if(qIndex < questions.length) loadQuestion();
+                    else startLevel2();
+                },700);
+            } else {
+                btn.classList.add("wrong");
+            }
+        };
+        answersDiv.appendChild(btn);
+    });
+}
+
+/* LEVEL 2 */
+let chosen=[];
+const correctVeins=["v1","v3"];
+
+function startLevel2(){
+    document.getElementById("level1").style.display="none";
+    document.getElementById("level2").style.display="block";
+
+    document.querySelectorAll('.vessel').forEach(v=>{
+        v.onclick = ()=>{
+            if(chosen.length<2 && !chosen.includes(v.id)){
+                v.classList.add("connected");
+                chosen.push(v.id);
+            }
+
+            if(chosen.length===2){
+                if(correctVeins.includes(chosen[0]) && correctVeins.includes(chosen[1])){
+                    setTimeout(()=>showFinal(),800);
+                } else {
+                    alert("Krivo! Pokušaj ponovno.");
+                    resetVeins();
+                }
+            }
+        };
+    });
+}
+
+function resetVeins(){
+    chosen=[];
+    document.querySelectorAll('.vessel').forEach(v=>v.classList.remove('connected'));
+}
+
+/* FINAL */
+function showFinal(){
+    document.getElementById("level2").style.display="none";
+    document.getElementById("finalScreen").style.display="block";
+}
+
+function showLetter(){
+    document.getElementById("letterContainer").style.display="flex";
+}
+
+function flipLetter(){
+    document.getElementById("envelope").classList.add("flip");
+    setTimeout(()=>{
+        document.getElementById("letterPopup").style.display="block";
+    },900);
+}
+</script></body>
+</html>
